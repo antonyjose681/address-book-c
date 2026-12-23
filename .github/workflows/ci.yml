@@ -1,0 +1,34 @@
+name: C Build & Test CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    name: Build & Test (${{ matrix.compiler }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        compiler: [gcc, clang]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install compiler
+        if: matrix.compiler == 'clang'
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Build release binary
+        run: make CC=${{ matrix.compiler }} all
+
+      - name: Run unit & CLI integration tests
+        run: make CC=${{ matrix.compiler }} test
+
+      - name: Run AddressSanitizer & UBSan checks
+        run: make CC=${{ matrix.compiler }} asan
