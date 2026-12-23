@@ -1,0 +1,23 @@
+# Build outputs
+build/
+*.o
+*.a
+*.so
+*.out
+*.exe
+address_book
+test_unit
+
+# Temporary & backup files
+*.tmp
+*.bak
+*.swp
+*~
+
+# macOS / Windows / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.dSYM/
+compile_commands.json
